@@ -1,0 +1,20 @@
+module simple_sha256(
+    input  [31:0] data_in,
+    output [31:0] hash_out
+);
+
+    // Example fixed constants (normally SHA-256 has 64 rounds & constants)
+    parameter K0 = 32'h428a2f98;
+    parameter K1 = 32'h71374491;
+    parameter H0 = 32'h6a09e667;
+    parameter H1 = 32'hbb67ae85;
+
+    wire [31:0] temp1, temp2;
+
+    assign temp1 = (data_in ^ K0) + H0;
+    assign temp2 = (data_in + K1) ^ H1;
+
+    // Just combine results to fake a "digest"
+    assign hash_out = temp1 ^ temp2;
+
+endmodule

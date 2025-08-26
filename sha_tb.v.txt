@@ -1,0 +1,27 @@
+`timescale 1ns/1ps
+module tb;
+
+    reg  [31:0] data;
+    wire [31:0] digest;
+
+    simple_sha256 uut (
+        .data_in(data),
+        .hash_out(digest)
+    );
+
+    initial begin
+        $display("---- Simple SHA-like Demo ----");
+        
+        data = 32'h12345678; #10;
+        $display("Input = %h | Digest = %h", data, digest);
+
+        data = 32'habcdef01; #10;
+        $display("Input = %h | Digest = %h", data, digest);
+
+        data = 32'h00000000; #10;
+        $display("Input = %h | Digest = %h", data, digest);
+
+        $finish;
+    end
+
+endmodule
